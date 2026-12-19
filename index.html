@@ -5,41 +5,279 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>संतोषी माता कृषी केंद्र - कासोदा</title>
   <style>
-    :root {
-      --green: #1b5e20;
-      --green-light: #2e7d32;
-      --accent: #f9a825;
-      --bg: #f4f7f2;
-      --card: #ffffff;
-      --text: #1c241d;
-      --muted: #5a675c;
-    }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    body { margin: 0; background: #f3f6f2; color: #1b241c; padding-bottom: 36px; }
     header {
-      background: linear-gradient(135deg, var(--green), var(--green-light));
+      background: #1b5e20;
       color: #fff;
-      padding: 16px;
+      padding: 14px 16px;
       position: sticky;
       top: 0;
       z-index: 20;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
     }
-    header h1 { margin: 0;em; }
+    header h1 { margin: 0; font-size: 1.2rem; }
     header p { margin: 4px 0 10px; font-size: 0.85rem; opacity: 0.95; }
-    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .row-btns { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn {
       border: none;
       border-radius: 8px;
       padding: 8px 12px;
       font-size: 0.88rem;
       font-weight: 600;
-      cursor: pointer;
       text-decoration: none;
-      display: -flex
+      display: inline-flex;
       align-items: center;
       gap: 6px;
+      cursor: pointer;
     }
-    .btn-call { bac
+    .btn-white { background: #fff; color: #1b5e20; }
+    .btn-wa { background: #25d366; color: #fff; }
+    .btn-gold { background: #f9a825; color: #111; }
+    .wrap { max-width: 720px; margin: 14px auto; padding: 0 12px; }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+    .stage {
+      position: relative;
+      background: #eef3ee;
+      min-height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stage img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      display: block;
+    }
+    .count {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0,0,0,0.72);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(27,94,32,0.9);
+      color: #fff;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+    .prev { left: 10px; }
+    .next { right: 10px; }
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px;
+      background: #f8faf8;
+      flex-wrap: wrap;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background: #c7d5c8;
+      padding: 0;
+      cursor: pointer;
+    }
+    .dot.active { background: #1b5e20; transform: scale(1.2); }
+    .details { padding: 15px; }
+    .details h2 { margin: 0 0 6px; font-size: 1.15rem; color: #1b5e20; }
+    .sub { color: #5b685d; font-size: 0.9rem; margin-bottom: 8px; }
+    .price { font-size: 1.08rem; font-weight: 700; margin-bottom: 12px; }
+    .fallback {
+      display: none;
+      padding: 20px;
+      text-align: center;
+      color: #333;
+      font-size: 0.92rem;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal.open { display: flex; }
+    .box {
+      background: #fff;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+    .field input { width: 100%; padding: 8px 10px; border: 1px solid #c7d1c8; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>संतोषी माता कृषी केंद्र</h1>
+    <p>कासोदा, ता. एरंडोल, जि. जळगाव • सकाळी ८:३० ते रात्री ८:३०</p>
+    <div class="row-btns">
+      <a class="btn btn-white" href="tel:9096293693">कॉल (9096293693)</a>
+      <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/919096293693">व्हॉट्सॲप</a>
+      <button class="btn btn-gold" type="button" onclick="openModal()">दर / नाव बदला</button>
+    </div>
+  </header>
 
-                
+  <main class="wrap">
+    <section class="card">
+      <div class="stage">
+        <span class="count" id="countBadge">1 / 9</span>
+        <button class="arrow prev" type="button" onclick="move(-1)">‹</button>
+        <img id="slideImg" src="1797603703898.png" alt="उत्पादन फोटो" />
+        <div class="fallback" id="imgFallback">फोटो लोड झाला नाही. कृपया इंटरनेट किंवा फाइल नाव तपासा.</div>
+        <button class="arrow next" type="button" onclick="move(1)">›</button>
+      </div>
+      <div class="dots" id="dots"></div>
+      <div class="details">
+        <h2 id="titleText">फोटो 1</h2>
+        <div class="sub" id="packText">पॅकिंग: उपलब्ध</div>
+        <div class="price" id="priceText">दर: संपर्क करा</div>
+        <div class="row-btns">
+          <a class="btn btn-wa" id="waBtn" target="_blank" rel="noopener" href="#">व्हॉट्सॲपवर ऑर्डर करा</a>
+          <a class="btn btn-white" style="border:1px solid #1b5e20" href="tel:9096293693">कॉल करा</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="editModal">
+    <div class="box">
+      <h3 style="margin-top:0">सध्याच्या फोटोची माहिती बदला</h3>
+      <div class="field">
+        <label>नाव</label>
+        <input id="inTitle" type="text" />
+      </div>
+      <div class="field">
+        <label>पॅकिंग</label>
+        <input id="inPack" type="text" />
+      </div>
+      <div class="field">
+        <label>दर</label>
+        <input id="inPrice" type="text" />
+      </div>
+      <div class="row-btns">
+        <button class="btn btn-wa" type="button" onclick="saveModal()">सेव्ह करा</button>
+        <button class="btn btn-white" style="border:1px solid #ccc" type="button" onclick="closeModal()">बंद करा</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const KEY = "smkk_slider_v2";
+    const files = [
+      "1797603703898.png",
+      "1797604244882.png",
+      "1797604337189.png",
+      "1797604398825.png",
+      "1797604413677.png",
+      "1797604424543.png",
+      "1797604437889.png",
+      "1797604448314.png",
+      "1797604461169.png"
+    ];
+
+    let items;
+    try {
+      items = JSON.parse(localStorage.getItem(KEY));
+    } catch (e) {
+      items = null;
+    }
+    if (!Array.isArray(items) || items.length !== files.length) {
+      items = files.map((file, i) => ({
+        file,
+        title: `फोटो ${i + 1}`,
+        pack: "पॅकिंग: उपलब्ध",
+        price: "दर: संपर्क करा"
+      }));
+    }
+
+    let idx = 0;
+    const imgEl = document.getElementById("slideImg");
+    const fallbackEl = document.getElementById("imgFallback");
+
+    imgEl.onerror = () => {
+      imgEl.style.display = "none";
+      fallbackEl.style.display = "block";
+    };
+
+    function render() {
+      const item = items[idx];
+      fallbackEl.style.display = "none";
+      imgEl.style.display = "block";
+      imgEl.src = item.file;
+
+      document.getElementById("countBadge").textContent = `${idx + 1} / ${items.length}`;
+      document.getElementById("titleText").textContent = item.title;
+      document.getElementById("packText").textContent = `${item.pack} • ${item.file}`;
+      document.getElementById("priceText").textContent = item.price;
+
+      const msg = encodeURIComponent(`नमस्कार संतोषी माता कृषी केंद्र, मला माहिती/ऑर्डर हवी आहे: ${item.title} (${item.price})`);
+      document.getElementById("waBtn").href = `https://wa.me/919096293693?text=${msg}`;
+
+      const dots = document.getElementById("dots");
+      dots.innerHTML = "";
+      items.forEach((_, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "dot" + (i === idx ? " active" : "");
+        b.onclick = () => { idx = i; render(); };
+        dots.appendChild(b);
+      });
+    }
+
+    function move(step) {
+      idx = (idx + step + items.length) % items.length;
+      render();
+    }
+
+    function openModal() {
+      const item = items[idx];
+      document.getElementById("inTitle").value = item.title;
+      document.getElementById("inPack").value = item.pack;
+      document.getElementById("inPrice").value = item.price;
+      document.getElementById("editModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("editModal").classList.remove("open");
+    }
+
+    function saveModal() {
+      items[idx].title = document.getElementById("inTitle").value.trim() || `फोटो ${idx + 1}`;
+      items[idx].pack = document.getElementById("inPack").value.trim() || "पॅकिंग: उपलब्ध";
+      items[idx].price = document.getElementById("inPrice").value.trim() || "दर: संपर्क करा";
+      try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {}
+      closeModal();
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
+
