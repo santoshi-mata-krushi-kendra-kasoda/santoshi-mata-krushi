@@ -29,16 +29,9 @@
     header p { margin: 4px 0 10px; font-size: 0.85rem; opacity: 0.95; }
     .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn {
-      border: none;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      border: none; border-radius: 8px; padding: 8px 12px;
+      font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
     .btn-call { background: #fff; color: var(--green); }
     .btn-wa { background: #25d366; color: #fff; }
@@ -46,77 +39,55 @@
     .container { max-width: 900px; margin: 14px auto; padding: 0 14px; }
     .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     input, select {
-      padding: 10px 12px;
-      border: 1px solid #cdd8ce;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      background: #fff;
+      padding: 10px 12px; border: 1px solid #cdd8ce; border-radius: 8px;
+      font-size: 0.95rem; background: #fff;
     }
     input[type="search"] { flex: 1; min-width: 180px; }
     .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
     .cat-btn {
-      background: #fff;
-      border: 1px solid #c6d4c7;
-      color: var(--green);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
+      background: #fff; border: 1px solid #c6d4c7; color: var(--green);
+      padding: 7px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+      white-space: nowrap; cursor: pointer;
     }
     .cat-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
     .card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 14px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
+      background: var(--card); border-radius: 12px; padding: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex;
+      flex-direction: column; justify-content: space-between; gap: 10px;
     }
-    .tag { font-size: 0.75rem; background: #e8f5e9; color: var(--green); padding: 3px 8px; border-radius: 6px; font-weight: 700; display: inline-block; }
+    .tag {
+      font-size: 0.75rem; background: #e8f5e9; color: var(--green);
+      padding: 3px 8px; border-radius: 6px; font-weight: 700; display: inline-block;
+    }
     .title { margin: 6px 0 2px; font-size: 1.05rem; font-weight: 700; }
     .pack { color: var(--muted); font-size: 0.85rem; }
     .price-row { display: flex; align-items: baseline; gap: 8px; }
     .price { font-size: 1.15rem; font-weight: 800; color: var(--green); }
     .mrp { font-size: 0.85rem; color: #888; text-decoration: line-through; }
     .cart-bar {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: var(--green);
-      color: #fff;
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 -3px 12px rgba(0,0,0,0.18);
-      z-index: 30;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--green); color: #fff; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 -3px 12px rgba(0,0,0,0.18); z-index: 30;
     }
     .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.55);
-      z-index: 50;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      z-index: 50; align-items: center; justify-content: center; padding: 14px;
     }
     .modal.open { display: flex; }
     .modal-box {
-      background: #fff;
-      width: 100%;
-      max-width: 480px;
-      max-height: 88vh;
-      overflow-y: auto;
-      border-radius: 14px;
-      padding: 18px;
+      background: #fff; width: 100%; max-width: 480px; max-height: 88vh;
+      overflow-y: auto; border-radius: 14px; padding: 18px;
     }
-    .item-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; gap: 8px; }
-    .qty-btn { padding: 3px 9px; border-radius: 6px; border: 1px solid #ccc; background: #f8f8f8; font-weight: 700; cursor: pointer; }
+    .item-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; border-bottom: 1px solid #eee; gap: 8px;
+    }
+    .qty-btn {
+      padding: 3px 9px; border-radius: 6px; border: 1px solid #ccc;
+      background: #f8f8f8; font-weight: 700; cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -124,11 +95,32 @@
     <h1>संतोषी माता कृषी केंद्र</h1>
     <p>कासोदा, ता. एरंडोल, जि. जळगाव • वेळ: सकाळी ८:३० ते रात्री ८:३०</p>
     <div class="top-actions">
-      <a class="btn btn-call" href="tel:9096293693">📞 कॉल (9096293693)</a>
-      <a class="btn btn-wa" target="_blank" href="https://wa.me/919096293693">💬 व्हॉट्सॲप</a>
+      <a class="btn btn-call" href="tel:9096293693"> कॉल (9096293693)</a>
+      <a class="btn btn-wa" target="_blank" href="https://wa.me/919096293693"> व्हॉट्सॲप</a>
       <button class="btn btn-admin" onclick="openAdmin()">⚙️ दर / प्रॉडक्ट</button>
     </div>
   </header>
+
+  <!-- 9 औषधांचा स्लायडर -->
+  <div id="krushiSlider" style="max-width:440px; margin:14px auto; background:#fff; padding:14px; border-radius:14px; box-shadow:0 3px 12px rgba(0,0,0,0.12);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <span id="pCounter" style="background:#e8f5e9; color:#1b5e20; padding:4px 10px; border-radius:20px; font-weight:bold; font-size:13px;">1 / 9</span>
+      <span id="pRate" style="background:#fff8e1; color:#e65100; padding:4px 10px; border-radius:20px; font-weight:bold; font-size:14px;">दर विचारून घ्या</span>
+    </div>
+
+    <img id="pImg" src="1797603703898.png" alt="औषध" style="width:100%; border-radius:10px; display:block; margin:0 auto;">
+
+    <h3 id="pName" style="margin:12px 0 10px; color:#1b5e20; font-size:18px; text-align:center;">१. गायत्री परफेक्ट प्लस</h3>
+
+    <div style="display:flex; gap:8px; justify-content:space-between; margin-bottom:10px;">
+      <button type="button" onclick="prevProduct()" style="flex:1; padding:10px; background:#2e7d32; color:#fff; border:none; border-radius:8px; font-weight:bold; font-size:14px;">⬅ मागे</button>
+      <button type="button" onclick="nextProduct()" style="flex:1; padding:10px; background:#2e7d32; color:#fff; border:none; border-radius:8px; font-weight:bold; font-size:14px;">पुढे ➡</button>
+    </div>
+
+    <a id="pWhatsapp" href="#" target="_blank" style="display:block; text-align:center; padding:11px; background:#128c7e; color:#fff; text-decoration:none; border-radius:8px; font-weight:bold; font-size:15px;">
+       WhatsApp वर ऑर्डर / दर विचारा
+    </a>
+  </div>
 
   <div class="container">
     <div class="controls">
@@ -141,7 +133,7 @@
   <div class="cart-bar">
     <div>
       <strong id="cartSummary">कार्ट: ० वस्तू</strong>
-      <div style="font-size:0.85rem;opacity:0.95;" id="cartTotal">एकूण: ₹0</div>
+      <div style="font-size:0.85rem; opacity:0.95;" id="cartTotal">एकूण: ₹0</div>
     </div>
     <button class="btn btn-wa" onclick="openCart()">ऑर्डर करा</button>
   </div>
@@ -151,15 +143,15 @@
     <div class="modal-box">
       <h3 style="margin-top:0;">तुमची ऑर्डर</h3>
       <div id="cartItems"></div>
-      <div style="margin-top:12px;display:grid;gap:8px;">
+      <div style="margin-top:12px; display:grid; gap:8px;">
         <input id="custName" placeholder="ग्राहकाचे नाव" />
         <input id="custVillage" placeholder="गाव / पत्ता" />
         <select id="deliveryType">
           <option value="दुकानातून घ्यायचे आहे">दुकानातून घ्यायचे आहे</option>
-          <option value="घरपोच हवे आहे">घरपोच हवे आहे</option>
+          <option value="घरीपोच हवे आहे">घरीपोच हवे आहे</option>
         </select>
-        <button class="btn btn-wa" style="justify-content:center;padding:12px;" onclick="sendWhatsAppOrder()">✅ व्हॉट्सॲपवर ऑर्डर पाठवा</button>
-        <button class="btn" style="background:#eee;justify-content:center;" onclick="closeModal('cartModal')">बंद करा</button>
+        <button class="btn btn-wa" style="justify-content:center; padding:12px;" onclick="sendWhatsAppOrder()"> व्हॉट्सॲपवर ऑर्डर पाठवा</button>
+        <button class="btn" style="background:#eee; justify-content:center;" onclick="closeModal('cartModal')">बंद करा</button>
       </div>
     </div>
   </div>
@@ -168,8 +160,8 @@
   <div class="modal" id="adminModal">
     <div class="modal-box">
       <h3 style="margin-top:0;">नवीन प्रॉडक्ट जोडा / बदला</h3>
-      <div style="display:grid;gap:8px;margin-bottom:14px;">
-        <input id="pName" placeholder="प्रॉडक्टचे नाव (उदा. कापूस बियाणे)" />
+      <div style="display:grid; gap:8px; margin-bottom:14px;">
+        <input id="pNameInput" placeholder="प्रॉडक्टचे नाव (उदा. कापूस बियाणे)" />
         <select id="pCat">
           <option value="बियाणे">बियाणे</option>
           <option value="खते">खते</option>
@@ -183,11 +175,39 @@
       </div>
       <h4>सध्याची यादी</h4>
       <div id="adminList"></div>
-      <button class="btn" style="background:#eee;width:100%;justify-content:center;margin-top:12px;" onclick="closeModal('adminModal')">बंद करा</button>
+      <button class="btn" style="background:#eee; width:100%; justify-content:center; margin-top:12px;" onclick="closeModal('adminModal')">बंद करा</button>
     </div>
   </div>
 
   <script>
+    (function () {
+      const WA_NUM = "919096293693";
+      const sliderProducts = [
+        { img: "1797603703898.png", name: "१. गायत्री परफेक्ट प्लस", rate: "दर विचारून घ्या" },
+        { img: "1797604244882.png", name: "२. संग्राम",              rate: "दर विचारून घ्या" },
+        { img: "1797604337189.png", name: "३. बॅराझाईड (ADAMA)",     rate: "दर विचारून घ्या" },
+        { img: "1797604398825.png", name: "४. चमकदार टॉनिक",        rate: "दर विचारून घ्या" },
+        { img: "1797604413677.png", name: "५. ऊर्जा CBZ",            rate: "दर विचारून घ्या" },
+        { img: "1797604424543.png", name: "६. रायझर NK-25",         rate: "दर विचारून घ्या" },
+        { img: "1797604437889.png", name: "७. एमएमजी",               rate: "दर विचारून घ्या" },
+        { img: "1797604448314.png", name: "८. बेरीलोन",             rate: "दर विचारून घ्या" },
+        { img: "1797604461169.png", name: "९. इपिडो",               rate: "दर विचारून घ्या" }
+      ];
+      let sIdx = 0;
+      function renderSlider() {
+        const p = sliderProducts[sIdx];
+        document.getElementById("pImg").src = p.img;
+        document.getElementById("pName").innerText = p.name;
+        document.getElementById("pRate").innerText = p.rate;
+        document.getElementById("pCounter").innerText = (sIdx + 1) + " / " + sliderProducts.length;
+        const msg = encodeURIComponent(`नमस्कार संतोषी माता कृषी केंद्र, मला ${p.name} (${p.rate}) ची माहिती / ऑर्डर हवी आहे.`);
+        document.getElementById("pWhatsapp").href = `https://wa.me/${WA_NUM}?text=${msg}`;
+      }
+      window.nextProduct = function () { sIdx = (sIdx + 1) % sliderProducts.length; renderSlider(); };
+      window.prevProduct = function () { sIdx = (sIdx - 1 + sliderProducts.length) % sliderProducts.length; renderSlider(); };
+      renderSlider();
+    })();
+
     const PHONE = "919096293693";
     const CATEGORIES = ["सर्व", "बियाणे", "खते", "कीटकनाशके", "अवजारे"];
     let activeCat = "सर्व";
@@ -201,11 +221,9 @@
     ];
 
     let products = JSON.parse(localStorage.getItem("smkk_products") || "null") || DEFAULT_PRODUCTS;
-    let cart = {};
+    let cart = [];
 
-    function saveProducts() {
-      localStorage.setItem("smkk_products", JSON.stringify(products));
-    }
+    function saveProducts() { localStorage.setItem("smkk_products", JSON.stringify(products)); }
 
     function renderCats() {
       const bar = document.getElementById("catBar");
@@ -214,11 +232,7 @@
       ).join("");
     }
 
-    function setCat(c) {
-      activeCat = c;
-      renderCats();
-      renderProducts();
-    }
+    function setCat(c) { activeCat = c; renderCats(); renderProducts(); }
 
     function renderProducts() {
       const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
@@ -239,61 +253,53 @@
               <span class="price">₹${p.price}</span>
               <span class="mrp">₹${p.mrp}</span>
             </div>
-            <button class="btn btn-wa" style="width:100%;justify-content:center;margin-top:8px;" onclick="addToCart(${p.id})">कार्टमध्ये टाका</button>
+            <button class="btn btn-wa" style="width:100%; justify-content:center; margin-top:8px;" onclick="addToCart(${p.id})">+ कार्टमध्ये टाका</button>
           </div>
         </div>
-      `).join("") || "<p>कोणतेही प्रॉडक्ट सापडले नाही.</p>";
+      `).join("");
       updateCartBar();
     }
 
     function addToCart(id) {
-      cart[id] = (cart[id] || 0) + 1;
+      const found = cart.find(i => i.id === id);
+      if (found) found.qty += 1;
+      else cart.push({ id, qty: 1 });
       updateCartBar();
     }
 
     function changeQty(id, delta) {
-      cart[id] = (cart[id] || 0) + delta;
-      if (cart[id] <= 0) delete cart[id];
-      renderCartModal();
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      renderCartItems();
       updateCartBar();
     }
 
-    function getCartTotals() {
-      let count = 0, total = 0;
-      for (const [id, qty] of Object.entries(cart)) {
-        const p = products.find(x => x.id === Number(id));
-        if (p) { count += qty; total += p.price * qty; }
-      }
-      return { count, total };
-    }
-
     function updateCartBar() {
-      const { count, total } = getCartTotals();
-      document.getElementById("cartSummary").textContent = `कार्ट: ${count} वस्तू`;
-      document.getElementById("cartTotal").textContent = `एकूण: ₹${total}`;
+      let count = 0, total = 0;
+      cart.forEach(c => {
+        const p = products.find(x => x.id === c.id);
+        if (p) { count += c.qty; total += p.price * c.qty; }
+      });
+      document.getElementById("cartSummary").innerText = `कार्ट: ${count} वस्तू`;
+      document.getElementById("cartTotal").innerText = `एकूण: ₹${total}`;
     }
 
-    function openCart() {
-      renderCartModal();
-      document.getElementById("cartModal").classList.add("open");
-    }
+    function openCart() { renderCartItems(); document.getElementById("cartModal").classList.add("open"); }
 
-    function renderCartModal() {
-      const wrap = document.getElementById("cartItems");
-      const entries = Object.entries(cart);
-      if (!entries.length) {
-        wrap.innerHTML = "<p>कार्ट रिकामी आहे.</p>";
-        return;
-      }
-      wrap.innerHTML = entries.map(([id, qty]) => {
-        const p = products.find(x => x.id === Number(id));
+    function renderCartItems() {
+      const box = document.getElementById("cartItems");
+      if (!cart.length) { box.innerHTML = "<p>कार्ट रिकामे आहे.</p>"; return; }
+      box.innerHTML = cart.map(c => {
+        const p = products.find(x => x.id === c.id);
         if (!p) return "";
         return `
           <div class="item-row">
-            <div><strong>${p.name}</strong><br><small>₹${p.price} × ${qty}</small></div>
+            <div><strong>${p.name}</strong><br><small>₹${p.price} × ${c.qty}</small></div>
             <div>
               <button class="qty-btn" onclick="changeQty(${p.id}, -1)">-</button>
-              <span style="margin:0 6px;">${qty}</span>
+              <span style="margin:0 6px;">${c.qty}</span>
               <button class="qty-btn" onclick="changeQty(${p.id}, 1)">+</button>
             </div>
           </div>
@@ -302,35 +308,28 @@
     }
 
     function sendWhatsAppOrder() {
-      const { count, total } = getCartTotals();
-      if (!count) return alert("आधी कार्टमध्ये प्रॉडक्ट टाका.");
+      if (!cart.length) return alert("आधी कार्टमध्ये प्रॉडक्ट टाका.");
       const name = document.getElementById("custName").value.trim() || "ग्राहक";
       const village = document.getElementById("custVillage").value.trim() || "कासोदा";
-      const delivery = document.getElementById("deliveryType").value;
-
-      let lines = [
-        "*संतोषी माता कृषी केंद्र — नवीन ऑर्डर*",
-        `नाव: ${name}`,
-        `गाव/पत्ता: ${village}`,
-        `पद्धत: ${delivery}`,
-        "---"
-      ];
-      for (const [id, qty] of Object.entries(cart)) {
-        const p = products.find(x => x.id === Number(id));
-        if (p) lines.push(`• ${p.name} (${p.pack}) × ${qty} = ₹${p.price * qty}`);
-      }
-      lines.push("---", `*एकूण बिल: ₹${total}*`);
+      const del = document.getElementById("deliveryType").value;
+      let total = 0;
+      const lines = ["नमस्कार संतोषी माता कृषी केंद्र, मला ऑर्डर द्यायची आहे:", `नाव: ${name}`, `पत्ता: ${village}`, `पद्धत: ${del}`, ""];
+      cart.forEach(c => {
+        const p = products.find(x => x.id === c.id);
+        if (!p) return;
+        const sub = p.price * c.qty;
+        total += sub;
+        lines.push(`• ${p.name} (${p.pack}) × ${c.qty} = ₹${sub}`);
+      });
+      lines.push("", `एकूण रक्कम: ₹${total}`);
       const url = `https://wa.me/${PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
       window.open(url, "_blank");
     }
 
-    function openAdmin() {
-      renderAdminList();
-      document.getElementById("adminModal").classList.add("open");
-    }
+    function openAdmin() { renderAdminList(); document.getElementById("adminModal").classList.add("open"); }
 
     function addProduct() {
-      const name = document.getElementById("pName").value.trim();
+      const name = document.getElementById("pNameInput").value.trim();
       const cat = document.getElementById("pCat").value;
       const pack = document.getElementById("pPack").value.trim() || "1 नग";
       const mrp = Number(document.getElementById("pMrp").value) || 0;
@@ -338,7 +337,7 @@
       if (!name || !price) return alert("प्रॉडक्टचे नाव आणि विक्री दर टाका.");
       products.unshift({ id: Date.now(), name, cat, pack, mrp: mrp || price, price });
       saveProducts();
-      document.getElementById("pName").value = "";
+      document.getElementById("pNameInput").value = "";
       document.getElementById("pPack").value = "";
       document.getElementById("pMrp").value = "";
       document.getElementById("pPrice").value = "";
@@ -348,7 +347,7 @@
 
     function deleteProduct(id) {
       products = products.filter(p => p.id !== id);
-      delete cart[id];
+      cart = cart.filter(c => c.id !== id);
       saveProducts();
       renderProducts();
       renderAdminList();
@@ -363,12 +362,11 @@
       `).join("");
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
     renderCats();
     renderProducts();
   </script>
 </body>
 </html>
+
