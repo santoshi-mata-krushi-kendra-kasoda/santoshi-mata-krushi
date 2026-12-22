@@ -1,68 +1,458 @@
 <!DOCTYPE html>
 <html lang="mr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>संतोषी माता कृषी केंद्र - कासोदा</title>
-  <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #f3f6f2; color: #1b241c; padding-bottom: 36px; }
-    header {
-      background: #1b5e20;
-      color: #fff;
-      padding: 14px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    header h1 { margin: 0; font-size: 1.2rem; }
-    header p { margin: 4px 0 10px; font-size: 0.85rem; opacity: 0.95; }
-    .row-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn {
-      border: none;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-    .btn-white { background: #fff; color: #1b5e20; }
-    .btn-wa { background: #25d366; color: #fff; }
-    .btn-gold { background: #f9a825; color: #111; }
-    .wrap { max-width: 720px; margin: 14px auto; padding: 0 12px; }
-    .card {
-      background: #fff;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
-    }
-    .stage {
-      position: relative;
-      background: #eef3ee;
-      min-height: 290px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-</style></head><body>
-  
-  const SMKK_LIST = [
-    { name: "गायत्री परफेक्ट प्लस", pack: "५०० ग्रॅम / १ लिटर", price: "₹८५३" },
-    { name: "बुलेट कीटकनाशक", pack: "१०० ग्रॅम / २५० ग्रॅम", price: "₹३५०" }
-  ];
-  const smkkRoot = document.createElement("div");
-      smkkRoot.innerHTML = "<h3 style='margin:0 0 10px;color:#14532d'>उत्पादन यादी</h3>" + SMKK_LIST.map((p, i) => "<div style='padding:10px;border:1px solid #dce6dd;border-radius:8px;margin-bottom:8px'><b>" + (i + 1) + ". " + p.name + "</b><div>" + p.pack + " • <b>" + p.price + "</b></div><a style='display:inline-block;margin-top:6px;padding:6px 10px;background:#16a34a;color:#fff;border-radius:6px;text-decoration:none' href='https://wa.me/919096293693'>ऑर्डर करा</a></div>").join("");
-  document.body.appendChild(smkkRoot);
-  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#176b36">
+<title>संतोषी माता कृषी केंद्र</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f7f1;
+ color:#183522;
+ padding-bottom:85px;
+}
+header{
+ background:linear-gradient(135deg,#075b2b,#26964c);
+ color:white;padding:20px 15px;
+ border-radius:0 0 22px 22px;
+}
+.headerrow{display:flex;align-items:center;gap:12px}
+.logo{
+ width:55px;height:55px;border-radius:50%;
+ background:white;color:#18743a;
+ display:grid;place-items:center;font-size:30px;
+}
+h1{font-size:20px;margin:0 0 5px}
+header p{margin:4px 0;font-size:12px}
+.topbtns{display:flex;gap:9px;margin-top:15px}
+.btn{
+ border:0;border-radius:10px;padding:11px 15px;
+ font-weight:bold;cursor:pointer;
+}
+.white{background:white;color:#176b36}
+.green{background:#176b36;color:white}
+.whatsapp{background:#20bd62;color:white}
+.searchbox{
+ margin:15px;padding:13px;width:calc(100% - 30px);
+ border:1px solid #ddd;border-radius:12px;font-size:16px;
+}
+.section{padding:0 15px;margin-top:17px}
+.section h2{font-size:18px}
+.categories{
+ display:flex;gap:8px;overflow-x:auto;padding:5px 15px;
+}
+.cat{
+ white-space:nowrap;border:1px solid #c9ddcb;
+ padding:9px 15px;border-radius:25px;
+ background:white;color:#176b36;
+}
+.cat.active{background:#176b36;color:white}
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;padding:12px 15px;
+}
+.product{
+ background:white;border-radius:15px;overflow:hidden;
+ box-shadow:0 2px 8px #00000010;
+}
+.product img{
+ width:100%;height:125px;object-fit:cover;
+ background:#e7f1e7;
+}
+.pemoji{
+ height:125px;display:grid;place-items:center;
+ font-size:55px;background:#e7f4e8;
+}
+.pinfo{padding:10px}
+.pinfo h3{font-size:14px;margin:0 0 8px}
+.price{color:#14743a;font-weight:bold;font-size:17px}
+.mrp{font-size:11px;color:#888;text-decoration:line-through}
+.product button{width:100%;margin-top:9px}
+.bottom{
+ position:fixed;bottom:0;left:0;right:0;
+ background:white;box-shadow:0 -2px 12px #0002;
+ display:flex;justify-content:space-around;padding:12px;
+ z-index:10;
+}
+.bottom button{
+ border:0;background:none;color:#176b36;font-weight:bold;
+ font-size:13px;
+}
+.page{display:none}
+.page.active{display:block}
+.card{
+ background:white;margin:15px;padding:15px;
+ border-radius:15px;
+}
+.field{
+ width:100%;padding:12px;margin:7px 0;
+ border:1px solid #ccc;border-radius:9px;font-size:15px;
+}
+.cartrow{
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #eee;
+ padding:12px 0;gap:8px;
+}
+.qty button{
+ border:0;background:#e3f1e5;padding:6px 10px;
+ border-radius:6px;
+}
+footer{text-align:center;color:#777;font-size:12px;padding:20px}
+.hidden{display:none!important}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="headerrow">
+  <div class="logo">🌱</div>
+  <div>
+   <h1>संतोषी माता कृषी केंद्र</h1>
+   <p>गाव कासोदा, ता. एरंडोल, जि. जळगाव</p>
+   <p>🕒 सकाळी 8:30 ते रात्री 8:30</p>
+  </div>
+ </div>
+ <div class="topbtns">
+  <button class="btn white" onclick="callShop()">📞 Call</button>
+  <button class="btn whatsapp" onclick="openWhatsApp()">WhatsApp</button>
+ </div>
+</header>
+
+<!-- HOME -->
+<div id="home" class="page active">
+
+ <input class="searchbox" id="search"
+ placeholder="🔍 बियाणे, खत, औषध किंवा पंप शोधा..."
+ oninput="renderProducts()">
+
+ <div class="section"><h2>🌾 आमचे प्रॉडक्ट</h2></div>
+
+ <div class="categories" id="categories">
+  <button class="cat active" onclick="setCategory('सर्व',this)">सर्व</button>
+  <button class="cat" onclick="setCategory('बियाणे',this)">बियाणे</button>
+  <button class="cat" onclick="setCategory('खते',this)">खते</button>
+  <button class="cat" onclick="setCategory('कीटकनाशके',this)">कीटकनाशके</button>
+  <button class="cat" onclick="setCategory('अवजारे',this)">अवजारे</button>
+ </div>
+
+ <div class="grid" id="products"></div>
+</div>
+
+<!-- CART -->
+<div id="cart" class="page">
+ <div class="section"><h2>🛒 माझी कार्ट</h2></div>
+ <div class="card" id="cartItems"></div>
+ <div class="card">
+  <h3>एकूण बिल: ₹<span id="total">0</span></h3>
+  <button class="btn green" style="width:100%"
+  onclick="showCheckout()">ऑर्डर पुढे करा</button>
+ </div>
+</div>
+
+<!-- CHECKOUT -->
+<div id="checkout" class="page">
+ <div class="card">
+  <h2>📦 ऑर्डर माहिती</h2>
+  <input class="field" id="customer" placeholder="तुमचे पूर्ण नाव">
+  <input class="field" id="mobile" type="tel" placeholder="मोबाईल नंबर">
+  <textarea class="field" id="address" placeholder="गाव आणि पूर्ण पत्ता"></textarea>
+  <h3>डिलिव्हरी पर्याय</h3>
+  <select class="field" id="delivery">
+   <option value="दुकानातून घेणार">दुकानातून घेणार (कासोदा)</option>
+   <option value="घरपोच डिलिव्हरी">घरपोच डिलिव्हरी हवी</option>
+  </select>
+  <button class="btn whatsapp" style="width:100%"
+  onclick="placeOrder()">WhatsApp वर ऑर्डर पाठवा</button>
+  <p style="font-size:12px;color:#777">
+  ऑर्डर पाठवल्यानंतर दुकानाकडून किंमत व उपलब्धता निश्चित करून घ्या.
+  </p>
+ </div>
+</div>
+
+<!-- ADMIN -->
+<div id="admin" class="page">
+ <div class="card">
+  <h2>🔐 Admin Panel</h2>
+  <input class="field" id="pin" type="password"
+  placeholder="Admin PIN">
+  <button class="btn green" onclick="loginAdmin()">Login</button>
+ </div>
+
+ <div class="card hidden" id="adminPanel">
+  <h3>नवीन प्रॉडक्ट जोडा</h3>
+  <input class="field" id="pname" placeholder="प्रॉडक्टचे नाव">
+  <select class="field" id="pcat">
+   <option>बियाणे</option>
+   <option>खते</option>
+   <option>कीटकनाशके</option>
+   <option>अवजारे</option>
+  </select>
+  <input class="field" id="pprice" type="number" placeholder="विक्री किंमत">
+  <input class="field" id="pmrp" type="number" placeholder="MRP (ऐच्छिक)">
+  <input class="field" id="pimage" placeholder="फोटोची Image URL (ऐच्छिक)">
+  <button class="btn green" style="width:100%" onclick="addProduct()">प्रॉडक्ट जोडा</button>
+  <hr>
+  <h3>प्रॉडक्ट यादी</h3>
+  <div id="adminProducts"></div>
+  <button class="btn whatsapp" onclick="exportData()">डेटा बॅकअप डाउनलोड</button>
+ </div>
+</div>
+
+<footer>
+ 🌱 शेतकरी सेवा हीच आमची प्राथमिकता 🌱
+ <br>संतोषी माता कृषी केंद्र – कासोदा
+</footer>
+
+<div class="bottom">
+ <button onclick="showPage('home')">🏠<br>Home</button>
+ <button onclick="showPage('cart')">🛒<br>Cart</button>
+ <button onclick="showPage('admin')">⚙️<br>Admin</button>
+</div>
+
+<script>
+
+// दुकानाची माहिती
+const SHOP_PHONE = "91XXXXXXXXXX";
+
+// Admin PIN बदला
+const ADMIN_PIN = "1234";
+
+// सुरुवातीचे प्रॉडक्ट
+const defaultProducts = [
+ {id:1,name:"BG-II कापूस बियाणे 475g",cat:"बियाणे",price:850,mrp:864,emoji:"🌱"},
+ {id:2,name:"मका हायब्रीड",cat:"बियाणे",price:1320,emoji:"🌽"},
+ {id:3,name:"तूर बियाणे",cat:"बियाणे",price:890,emoji:"🌱"},
+ {id:4,name:"सोयाबीन बियाणे",cat:"बियाणे",price:3150,emoji:"🫘"},
+ {id:5,name:"DAP खत",cat:"खते",price:1350,emoji:"🌾"},
+ {id:6,name:"10:26:26 खत",cat:"खते",price:1650,emoji:"🌿"},
+ {id:7,name:"19:19:19 खत",cat:"खते",price:185,emoji:"🧪"},
+ {id:8,name:"ह्युमिक + मायक्रोन्यूट्रिएंट",cat:"खते",price:460,emoji:"🌱"},
+ {id:9,name:"रसशोषक किड नियंत्रण",cat:"कीटकनाशके",price:810,emoji:"🧴"},
+ {id:10,name:"बोंडअळी नियंत्रण",cat:"कीटकनाशके",price:1020,emoji:"🌿"},
+ {id:11,name:"फंगीसाइड",cat:"कीटकनाशके",price:690,emoji:"🧪"},
+ {id:12,name:"बॅटरी स्प्रे पंप 16L",cat:"अवजारे",price:2450,emoji:"🚿"}
+];
+
+let products;
+try {
+ products = JSON.parse(localStorage.getItem("shopProducts")) || defaultProducts;
+} catch(e) {
+ products = defaultProducts;
+}
+
+let cart = {};
+let category = "सर्व";
+
+function saveProducts(){
+ localStorage.setItem("shopProducts",JSON.stringify(products));
+}
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ if(id==="cart") renderCart();
+ if(id==="home") renderProducts();
+}
+
+function setCategory(cat,btn){
+ category=cat;
+ document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ renderProducts();
+}
+
+function renderProducts(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const list=products.filter(p=>
+ (category==="सर्व" || p.cat===category) &&
+ p.name.toLowerCase().includes(query)
+ );
+
+ document.getElementById("products").innerHTML=list.map(p=>`
+ <div class="product">
+ ${p.image
+ ? `<img src="${escapeHTML(p.image)}" alt="प्रॉडक्ट फोटो" onerror="this.outerHTML='<div class=pemoji>🌱</div>'">`
+ : `<div class="pemoji">${p.emoji||"🌱"}</div>`}
+ <div class="pinfo">
+ <h3>${escapeHTML(p.name)}</h3>
+ <div class="price">₹${p.price}</div>
+ ${p.mrp?`<div class="mrp">MRP ₹${p.mrp}</div>`:""}
+ <button class="btn green" onclick="addCart(${p.id})">+ कार्टमध्ये टाका</button>
+ </div>
+ </div>
+ `).join("") || "<p>प्रॉडक्ट सापडले नाहीत.</p>";
+}
+
+function addCart(id){
+ cart[id]=(cart[id]||0)+1;
+ alert("प्रॉडक्ट कार्टमध्ये जोडले!");
+}
+
+function renderCart(){
+ let total=0;
+ let html="";
+ products.forEach(p=>{
+  let qty=cart[p.id]||0;
+  if(qty>0){
+   total+=p.price*qty;
+   html+=`
+   <div class="cartrow">
+    <div><b>${escapeHTML(p.name)}</b><br>₹${p.price} × ${qty}</div>
+    <div class="qty">
+     <button onclick="changeQty(${p.id},-1)">−</button>
+     ${qty}
+     <button onclick="changeQty(${p.id},1)">+</button>
+    </div>
+   </div>`;
+  }
+ });
+ document.getElementById("cartItems").innerHTML=html||"कार्ट रिकामी आहे.";
+ document.getElementById("total").innerText=total;
+}
+
+function changeQty(id,n){
+ cart[id]=(cart[id]||0)+n;
+ if(cart[id]<=0) delete cart[id];
+ renderCart();
+}
+
+function showCheckout(){
+ if(Object.values(cart).every(q=>q===0)){
+  alert("आधी कार्टमध्ये प्रॉडक्ट टाका.");
+  return;
+ }
+ showPage("checkout");
+}
+
+function placeOrder(){
+ const name=document.getElementById("customer").value.trim();
+ const mobile=document.getElementById("mobile").value.trim();
+ const address=document.getElementById("address").value.trim();
+ const delivery=document.getElementById("delivery").value;
+
+ if(!name||!mobile||!address){
+  alert("कृपया सर्व माहिती भरा.");
+  return;
+ }
+
+ let total=0;
+ let message="🌱 *संतोषी माता कृषी केंद्र - ऑर्डर*%0A";
+ message+="नाव: "+encodeURIComponent(name)+"%0A";
+ message+="मोबाईल: "+encodeURIComponent(mobile)+"%0A";
+ message+="पत्ता: "+encodeURIComponent(address)+"%0A";
+ message+="डिलिव्हरी: "+encodeURIComponent(delivery)+"%0A%0A";
+ message+="*प्रॉडक्ट:*%0A";
+
+ products.forEach(p=>{
+  let q=cart[p.id]||0;
+  if(q>0){
+   total+=p.price*q;
+   message+=encodeURIComponent(p.name+" × "+q+" = ₹"+(p.price*q))+"%0A";
+  }
+ });
+
+ message+="%0Aएकूण: ₹"+total;
+ message+="%0Aकृपया ऑर्डरची उपलब्धता निश्चित करा.";
+
+ if(!/^91\d{10}$/.test(SHOP_PHONE)){
+  alert("कोडमध्ये SHOP_PHONE मध्ये दुकानाचा 91 सह 10 अंकी WhatsApp नंबर टाका.");
+  return;
+ }
+
+ window.location.href="https://wa.me/"+SHOP_PHONE+"?text="+message;
+}
+
+function callShop(){
+ if(!/^91\d{10}$/.test(SHOP_PHONE)){
+  alert("दुकानाचा फोन नंबर कोडमध्ये भरणे आवश्यक आहे.");
+  return;
+ }
+ window.location.href="tel:+"+SHOP_PHONE;
+}
+
+function openWhatsApp(){
+ if(!/^91\d{10}$/.test(SHOP_PHONE)){
+  alert("दुकानाचा WhatsApp नंबर कोडमध्ये भरा.");
+  return;
+ }
+ window.location.href="https://wa.me/"+SHOP_PHONE;
+}
+
+function loginAdmin(){
+ if(document.getElementById("pin").value===ADMIN_PIN){
+  document.getElementById("adminPanel").classList.remove("hidden");
+  renderAdmin();
+ }else{
+  alert("चुकीचा PIN!");
+ }
+}
+
+function addProduct(){
+ const name=document.getElementById("pname").value.trim();
+ const cat=document.getElementById("pcat").value;
+ const price=Number(document.getElementById("pprice").value);
+ const mrp=Number(document.getElementById("pmrp").value)||0;
+ const image=document.getElementById("pimage").value.trim();
+
+ if(!name||!Number.isFinite(price)||price<=0){
+  alert("नाव आणि योग्य किंमत भरा.");
+  return;
+ }
+ if(image && !/^https:\/\//i.test(image)){
+  alert("फोटोसाठी HTTPS Image URL वापरा.");
+  return;
+ }
+
+ products.push({
+  id:Date.now(),name,cat,price,mrp,image,emoji:"🌱"
+ });
+ saveProducts();
+ renderProducts();
+ renderAdmin();
+ alert("प्रॉडक्ट जोडले!");
+}
+
+function deleteProduct(id){
+ if(!confirm("हा प्रॉडक्ट काढायचा आहे का?"))return;
+ products=products.filter(p=>p.id!==id);
+ saveProducts();
+ renderProducts();
+ renderAdmin();
+}
+
+function renderAdmin(){
+ document.getElementById("adminProducts").innerHTML=products.map(p=>`
+ <div class="cartrow">
+  <span>${escapeHTML(p.name)} - ₹${p.price}</span>
+  <button class="btn" onclick="deleteProduct(${p.id})">❌</button>
+ </div>
+ `).join("");
+}
+
+function exportData(){
+ const data=JSON.stringify(products,null,2);
+ const blob=new Blob([data],{type:"application/json"});
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download="krushi-products-backup.json";
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+renderProducts();
+
 </script>
 </body>
 </html>
-      
-
-
-
-      
