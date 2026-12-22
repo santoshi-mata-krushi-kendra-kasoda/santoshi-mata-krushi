@@ -48,24 +48,7 @@
       align-items: center;
       justify-content: center;
     }
-    .stage img {
-        // ओळ ५१ नंतर:
-  </style></head><body>
-
-  // ओळ ७६–७७ ऐवजी हे ठेव:
-  "<a style='display:inline-block;margin-top:6px;padding:6px 10px;background:#16a34a;color:#fff;border-radius:6px;text-decoration:none' href='https://wa.me/919096293693?text=" + encodeURIComponent("ऑर्डर: " + p.name) + "'>ऑर्डर करा</a></div>"
-    
-      
-        <input id="inPrice" type="text" />
-      </div>
-      <div class="row-btns">
-        <button class="btn btn-wa" type="button" onclick="saveModal()">सेव्ह करा</button>
-        <button class="btn btn-white" style="border:1px solid #ccc" type="button" onclick="closeModal()">बंद करा</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
+</style></head><body>
       
   // जुन्या अर्धवट कोडच्या शेवटी फक्त हे जोडून बंद कर:
   const SMKK_LIST = [
@@ -73,13 +56,9 @@
     { name: "बुलेट कीटकनाशक", pack: "१०० ग्रॅम / २५० ग्रॅम", price: "₹३५०" }
   ];
   const smkkRoot = document.createElement("div");
-    SMKK_LIST.map((p, i) =>
-      "<div style='padding:10px;border:1px solid #dce6dd;border-radius:8px;margin-bottom:8px'>" +
-      "<b>" + (i + 1) + ". " + p.name + "</b><div>" + p.pack + " • <b>" + p.price + "</b></div>" +
-      "<a style='display:inline-block;margin-top:6px;padding:6px 10px;background:#16a34a;color:#fff;border-radius:6px;text-decoration:none' " +
-      "href='https://wa.me/919096293693?text=" + encodeURIComponent("ऑर्डर: " + p.name + " (" + p.price + ")") + "'>ऑर्डर करा</a></div>"
-    ).join("");
+      smkkRoot.innerHTML = "<h3 style='margin:0 0 10px;color:#14532d'>उत्पादन यादी</h3>" + SMKK_LIST.map((p, i) => "<div style='padding:10px;border:1px solid #dce6dd;border-radius:8px;margin-bottom:8px'><b>" + (i + 1) + ". " + p.name + "</b><div>" + p.pack + " • <b>" + p.price + "</b></div><a style='display:inline-block;margin-top:6px;padding:6px 10px;background:#16a34a;color:#fff;border-radius:6px;text-decoration:none' href='https://wa.me/919096293693'>ऑर्डर करा</a></div>").join("");
   document.body.appendChild(smkkRoot);
+  
 </script>
 </body>
 </html>
