@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!<!DOCTYPE html>
 <html lang="mr">
 <head>
   <meta charset="UTF-8" />
@@ -154,7 +154,7 @@
       </div>
       <div class="dots" id="dots"></div>
       <div class="details">
-        <h2 id="titleText">फोटो 1</h2>
+        <h2 id="titleText">उत्पादन 1</h2>
         <div class="sub" id="packText">पॅकिंग: उपलब्ध</div>
         <div class="price" id="priceText">दर: संपर्क करा</div>
         <div class="row-btns">
@@ -188,7 +188,7 @@
   </div>
 
   <script>
-    const KEY = "smkk_slider_v2";
+    const KEY = "smkk_slider_v3";
     const files = [
       "1797603703898.png",
       "1797604244882.png",
@@ -210,7 +210,7 @@
     if (!Array.isArray(items) || items.length !== files.length) {
       items = files.map((file, i) => ({
         file,
-        title: `फोटो ${i + 1}`,
+        title: `उत्पादन ${i + 1}`,
         pack: "पॅकिंग: उपलब्ध",
         price: "दर: संपर्क करा"
       }));
@@ -268,7 +268,7 @@
     }
 
     function saveModal() {
-      items[idx].title = document.getElementById("inTitle").value.trim() || `फोटो ${idx + 1}`;
+      items[idx].title = document.getElementById("inTitle").value.trim() || `उत्पादन ${idx + 1}`;
       items[idx].pack = document.getElementById("inPack").value.trim() || "पॅकिंग: उपलब्ध";
       items[idx].price = document.getElementById("inPrice").value.trim() || "दर: संपर्क करा";
       try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {}
