@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#176b3a">
+<title>संतोषी माता कृषी केंद्र | कासोदा</title>
+<style>
+:root{--green:#176b3a;--green2:#25864c;--pale:#eef7ef;--ink:#183522;--muted:#647568;--line:#dce8dd}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif;background:#f5f8f4;color:var(--ink);padding-bottom:76px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{background:linear-gradient(135deg,#104d2b,#278b4d);color:white;padding:18px 16px 22px;border-radius:0 0 24px 24px}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:54px;height:54px;border-radius:17px;background:#fff;color:var(--green);display:grid;place-items:center;font-size:30px;flex:none}
+h1{font-size:19px;margin:0 0 4px}.sub{font-size:12px;opacity:.9}.header-actions{display:flex;gap:9px;margin-top:16px}
+.btn{border:0;border-radius:12px;padding:11px 14px;font-weight:700}.btn-light{background:#fff;color:var(--green)}.btn-green{background:var(--green);color:white}.btn-wa{background:#19a95a;color:white}.btn-soft{background:#e8f3e9;color:var(--green)}
+main{max-width:900px;margin:auto}.hero{margin:16px;padding:18px;border-radius:20px;background:linear-gradient(120deg,#e0f2df,#f8fff3);border:1px solid #d7ead6}
+.hero h2{margin:0 0 6px;font-size:21px}.hero p{margin:0;color:#506854;font-size:13px}
+.search{display:block;width:calc(100% - 32px);margin:16px;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:white}
+.section-title{font-size:18px;margin:20px 16px 10px}
+.categories{display:flex;gap:8px;overflow:auto;padding:0 16px 8px}.chip{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--green);border-radius:30px;padding:8px 14px}.chip.active{background:var(--green);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:8px 16px}
+.product{background:white;border:1px solid #e7eee7;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #1835220a}
+.product img,.product .placeholder{width:100%;height:125px;object-fit:cover;background:#e9f4e9}.placeholder{display:grid;place-items:center;font-size:44px}
+.pbody{padding:11px}.pbody h3{font-size:14px;line-height:1.45;margin:0 0 5px}.meta{font-size:11px;color:var(--muted)}.price{font-size:17px;color:var(--green);font-weight:800;margin-top:7px}.stock{font-size:11px;color:#23824a;margin-top:3px}.stock.out{color:#b33}
+.pbody button{width:100%;margin-top:9px}
+.page{display:none;padding:4px 0}.page.active{display:block}
+.card{background:white;margin:14px 16px;padding:16px;border:1px solid #e5eee5;border-radius:17px}
+.field{width:100%;padding:12px;border:1px solid #d7e2d8;border-radius:11px;margin:6px 0;background:#fff}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.cartline{padding:12px 0;border-bottom:1px solid #edf1ed}.qty{display:flex;align-items:center;gap:8px}.qty button{border:0;border-radius:8px;background:#e8f3e9;padding:5px 10px;color:var(--green)}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom))}
+.bottom button{border:0;background:none;color:var(--green);font-size:11px;font-weight:700;min-width:58px}.bottom span{display:block;font-size:19px}
+.note{font-size:12px;color:var(--muted);line-height:1.6}.hidden{display:none!important}.ai-msg{padding:10px 12px;border-radius:13px;margin:8px 0;max-width:90%;font-size:14px;line-height:1.5}.bot{background:#edf6ed}.user{background:#dff2e4;margin-left:auto}.preview{max-width:100%;max-height:180px;border-radius:12px;margin-top:8px}
+footer{text-align:center;color:#718074;font-size:11px;padding:22px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.product img,.product .placeholder{height:155px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">🌱</div><div><h1>संतोषी माता कृषी केंद्र</h1><div class="sub">गाव कासोदा, ता. एरंडोल, जि. जळगाव</div><div class="sub">दुकानाची वेळ: सकाळी ८:३० ते रात्री ८:३०</div></div></div>
+ <div class="header-actions"><button class="btn btn-light" onclick="callShop()">☎ कॉल करा</button><button class="btn btn-wa" onclick="shopWhatsApp()">WhatsApp</button></div>
+</header>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><h2>शेतकऱ्यांसाठी विश्वासू सेवा 🌾</h2><p>बियाणे, खते, पीक संरक्षण उत्पादने आणि शेतीची अवजारे — एका ठिकाणी.</p></div>
+ <input id="search" class="search" placeholder="🔎 बियाणे, खत, औषध शोधा..." oninput="renderProducts()">
+ <h2 class="section-title">उत्पादनांचे प्रकार</h2>
+ <div class="categories" id="categories"></div>
+ <h2 class="section-title">आमची उत्पादने</h2><div id="products" class="grid"></div>
+</section>
+<section id="cart" class="page"><h2 class="section-title">🛒 तुमची कार्ट</h2><div class="card" id="cartBox"></div></section>
+<section id="checkout" class="page"><div class="card"><h2>ऑर्डर तपशील</h2><input id="custName" class="field" placeholder="पूर्ण नाव"><input id="custPhone" class="field" inputmode="numeric" placeholder="मोबाईल नंबर"><textarea id="custAddress" class="field" placeholder="गाव आणि पूर्ण पत्ता"></textarea><select id="delivery" class="field"><option value="दुकानातून घेणार">दुकानातून घेणार (कासोदा)</option><option value="घरपोच डिलिव्हरी">घरपोच डिलिव्हरी हवी</option></select><button class="btn btn-wa" style="width:100%" onclick="sendOrder()">WhatsApp वर ऑर्डर पाठवा</button><p class="note">ऑर्डर WhatsApp मध्ये उघडेल. पाठवण्यापूर्वी तपशील तपासा. अंतिम उपलब्धता व किंमत दुकानाकडून निश्चित केली जाईल.</p></div></section>
+<section id="ai" class="page"><div class="card"><h2>🤖 Santoshi Krushi AI</h2><p class="note">पिकाबद्दल प्रश्न विचारा किंवा पिकाचा फोटो निवडा. AI सेवा जोडल्यावरच प्रत्यक्ष विश्लेषण मिळेल.</p><div id="chat"><div class="ai-msg bot">नमस्कार! कापूस, मका, हरभरा, ज्वारी किंवा दुकानातील उत्पादनांबद्दल प्रश्न विचारा.</div></div><textarea id="aiQuestion" class="field" placeholder="तुमचा शेतीविषयक प्रश्न लिहा..."></textarea><input id="cropPhoto" class="field" type="file" accept="image/*"><button class="btn btn-green" style="width:100%" onclick="askAI()">AI ला विचारा</button><p class="note">सध्या Demo Mode: AI Backend URL जोडलेला नाही. फोटो/लक्षणांवरून मिळालेली माहिती अंतिम निदान नाही; औषध वापरण्यापूर्वी उत्पादनाचे लेबल व कृषी तज्ज्ञांचा सल्ला घ्या.</p></div></section>
+<section id="admin" class="page"><div class="card"><h2>Admin Panel</h2><p class="note">Demo PIN: 1234. सार्वजनिक वेबसाइटवर हा PIN सुरक्षित लॉगिन नाही. Live वापरासाठी Firebase Authentication लावा.</p><input id="adminPin" class="field" type="password" placeholder="Admin PIN"><button class="btn btn-green" onclick="adminLogin()">Login</button></div><div id="adminTools" class="card hidden"><h3>नवीन उत्पादन जोडा</h3><input id="newName" class="field" placeholder="उत्पादनाचे नाव"><select id="newCat" class="field"><option>बियाणे</option><option>खते</option><option>कीटकनाशके</option><option>अवजारे</option></select><input id="newPrice" class="field" type="number" placeholder="किंमत ₹"><input id="newStock" class="field" type="number" placeholder="स्टॉक संख्या"><input id="newImage" class="field" placeholder="HTTPS फोटो URL (ऐच्छिक)"><button class="btn btn-green" onclick="addProduct()">उत्पादन जोडा</button><div id="adminList"></div><button class="btn btn-soft" onclick="downloadBackup()">उत्पादनांचा बॅकअप डाउनलोड</button></div></section>
+<section id="about" class="page"><div class="card"><h2>आमच्याबद्दल</h2><p>संतोषी माता कृषी केंद्र, गाव कासोदा, ता. एरंडोल, जि. जळगाव.</p><p>शेतकऱ्यांना बियाणे, खते, पीक संरक्षण उत्पादने व शेतीच्या अवजारांची माहिती आणि सेवा देणे हा आमचा उद्देश आहे.</p><h3>संपर्क</h3><p>मोबाईल: 9096293693</p><button class="btn btn-green" onclick="callShop()">कॉल करा</button> <button class="btn btn-wa" onclick="shopWhatsApp()">WhatsApp</button><h3>लोकेशन</h3><p class="note">नकाशासाठी दुकानाचा अचूक Google Maps लिंक Admin/सेटिंगमध्ये जोडायचा आहे.</p></div></section>
+</main>
+<footer>🌱 संतोषी माता कृषी केंद्र – कासोदा<br>शेतकरी सेवा हीच आमची प्राथमिकता</footer>
+<nav class="bottom"><button onclick="showPage('home')"><span>🏠</span>Home</button><button onclick="showPage('cart')"><span>🛒</span>कार्ट <b id="cartCount">0</b></button><button onclick="showPage('ai')"><span>🤖</span>Krushi AI</button><button onclick="showPage('admin')"><span>⚙️</span>Admin</button><button onclick="showPage('about')"><span>ℹ️</span>माहिती</button></nav>
+<script>
+const SHOP_PHONE="919096293693";
+const ADMIN_PIN="1234"; // Live करण्यापूर्वी सुरक्षित Firebase Authentication वापरा.
+const AI_BACKEND_URL=""; // सुरक्षित Backend deploy केल्यानंतर URL येथे द्या.
+const categories=["सर्व","बियाणे","खते","कीटकनाशके","अवजारे"];
+const starter=[
+{id:1,name:"BG-II कापूस बियाणे 475g",cat:"बियाणे",price:850,mrp:864,stock:10,emoji:"🌱"},
+{id:2,name:"मका हायब्रीड",cat:"बियाणे",price:1320,stock:10,emoji:"🌽"},
+{id:3,name:"हरभरा बियाणे",cat:"बियाणे",price:890,stock:10,emoji:"🫘"},
+{id:4,name:"ज्वारी बियाणे",cat:"बियाणे",price:500,stock:10,emoji:"🌾"},
+{id:5,name:"सोयाबीन बियाणे",cat:"बियाणे",price:3150,stock:10,emoji:"🫘"},
+{id:6,name:"तूर बियाणे",cat:"बियाणे",price:890,stock:10,emoji:"🌱"},
+{id:7,name:"DAP खत",cat:"खते",price:1350,stock:10,emoji:"🌿"},
+{id:8,name:"10:26:26 खत",cat:"खते",price:1650,stock:10,emoji:"🌿"},
+{id:9,name:"19:19:19 खत",cat:"खते",price:185,stock:10,emoji:"🧪"},
+{id:10,name:"ह्युमिक + मायक्रोन्यूट्रिएंट",cat:"खते",price:460,stock:10,emoji:"🌱"},
+{id:11,name:"रसशोषक किड नियंत्रण",cat:"कीटकनाशके",price:810,stock:10,emoji:"🧴"},
+{id:12,name:"बोंडअळी नियंत्रण उत्पादन",cat:"कीटकनाशके",price:1020,stock:10,emoji:"🧴"},
+{id:13,name:"बुरशीनाशक",cat:"कीटकनाशके",price:690,stock:10,emoji:"🧪"},
+{id:14,name:"बॅटरी स्प्रे पंप 16L",cat:"अवजारे",price:2450,stock:5,emoji:"🚿"}
+];
+let products=loadProducts(),cart={},activeCat="सर्व";
+function loadProducts(){try{return JSON.parse(localStorage.getItem("smkk_products"))||starter}catch(e){return starter}}
+function save(){localStorage.setItem("smkk_products",JSON.stringify(products))}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showPage(id){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");if(id==="cart")renderCart();if(id==="home")renderProducts();window.scrollTo(0,0)}
+function renderCats(){document.getElementById("categories").innerHTML=categories.map(c=>`<button class="chip ${c===activeCat?'active':''}" onclick="activeCat='${c}';renderCats();renderProducts()">${c}</button>`).join("")}
+function renderProducts(){let q=document.getElementById("search").value.toLowerCase();let list=products.filter(p=>(activeCat==="सर्व"||p.cat===activeCat)&&p.name.toLowerCase().includes(q));document.getElementById("products").innerHTML=list.map(p=>`<article class="product">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.outerHTML='<div class=placeholder>🌱</div>'">`:`<div class="placeholder">${p.emoji||"🌱"}</div>`}<div class="pbody"><h3>${esc(p.name)}</h3><div class="meta">${esc(p.cat)}</div><div class="price">₹${Number(p.price).toLocaleString("en-IN")}</div><div class="stock ${p.stock<=0?'out':''}">${p.stock>0?'उपलब्ध: '+p.stock:'सध्या स्टॉक संपला'}</div><button class="btn btn-green" ${p.stock<=0?'disabled':''} onclick="addCart(${p.id})">कार्टमध्ये टाका</button></div></article>`).join("")||"<p style='padding:16px'>उत्पादन सापडले नाही.</p>"}
+function addCart(id){let p=products.find(x=>x.id===id);if(!p||p.stock<=0)return alert("हा स्टॉक सध्या उपलब्ध नाही.");if((cart[id]||0)>=p.stock)return alert("उपलब्ध स्टॉकपेक्षा जास्त संख्या निवडता येणार नाही.");cart[id]=(cart[id]||0)+1;updateCount();alert("कार्टमध्ये जोडले!")}
+function updateCount(){document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function renderCart(){let total=0,html="";products.forEach(p=>{let q=cart[p.id]||0;if(q){total+=p.price*q;html+=`<div class="cartline row"><div><b>${esc(p.name)}</b><div class="meta">₹${p.price} × ${q}</div></div><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button>${q}<button onclick="changeQty(${p.id},1)">+</button></div></div>`}});document.getElementById("cartBox").innerHTML=(html||"तुमची कार्ट रिकामी आहे.")+`<h3>एकूण: ₹${total.toLocaleString("en-IN")}</h3><button class="btn btn-green" style="width:100%" onclick="checkout()">ऑर्डर पुढे करा</button>`}
+function changeQty(id,n){let p=products.find(x=>x.id===id);cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];else if(cart[id]>p.stock){cart[id]=p.stock;alert("उपलब्ध स्टॉक इतकाच आहे.")}updateCount();renderCart()}
+function checkout(){if(!Object.values(cart).some(x=>x>0))return alert("कार्ट रिकामी आहे.");showPage("checkout")}
+function sendOrder(){let n=document.getElementById("custName").value.trim(),ph=document.getElementById("custPhone").value.trim(),ad=document.getElementById("custAddress").value.trim(),d=document.getElementById("delivery").value;if(!n||!ph||!ad)return alert("कृपया नाव, मोबाईल आणि पत्ता भरा.");let lines=["*संतोषी माता कृषी केंद्र - ऑर्डर*","नाव: "+n,"मोबाईल: "+ph,"पत्ता: "+ad,"डिलिव्हरी: "+d,"","*उत्पादने:*"];let total=0;products.forEach(p=>{let q=cart[p.id]||0;if(q){lines.push(p.name+" × "+q+" = ₹"+p.price*q);total+=p.price*q}});lines.push("","एकूण: ₹"+total,"कृपया उपलब्धता व अंतिम किंमत निश्चित करा.");location.href="https://wa.me/"+SHOP_PHONE+"?text="+encodeURIComponent(lines.join("\n"))}
+function callShop(){location.href="tel:+ "+SHOP_PHONE}function shopWhatsApp(){location.href="https://wa.me/"+SHOP_PHONE}
+function adminLogin(){if(document.getElementById("adminPin").value!==ADMIN_PIN)return alert("PIN चुकीचा आहे.");document.getElementById("adminTools").classList.remove("hidden");renderAdmin()}
+function addProduct(){let name=document.getElementById("newName").value.trim(),cat=document.getElementById("newCat").value,price=Number(document.getElementById("newPrice").value),stock=Number(document.getElementById("newStock").value),image=document.getElementById("newImage").value.trim();if(!name||price<=0||stock<0)return alert("नाव, योग्य किंमत आणि स्टॉक भरा.");if(image&&!/^https:\/\//i.test(image))return alert("फोटो URL https:// ने सुरू झाला पाहिजे.");products.push({id:Date.now(),name,cat,price,stock,image,emoji:"🌱"});save();renderProducts();renderAdmin();alert("उत्पादन जोडले. सध्या या डिव्हाइसवरच सेव्ह झाले आहे.")}
+function renderAdmin(){document.getElementById("adminList").innerHTML="<h3>उत्पादने</h3>"+products.map(p=>`<div class="cartline row"><span>${esc(p.name)} — ₹${p.price} (स्टॉक ${p.stock})</span><button class="btn btn-soft" onclick="delProduct(${p.id})">काढा</button></div>`).join("")}
+function delProduct(id){if(confirm("हे उत्पादन काढायचे?")){products=products.filter(p=>p.id!==id);save();renderAdmin();renderProducts()}}
+function downloadBackup(){let b=new Blob([JSON.stringify(products,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="santoshi-products.json";a.click();URL.revokeObjectURL(a.href)}
+async function askAI(){let q=document.getElementById("aiQuestion").value.trim(),file=document.getElementById("cropPhoto").files[0];if(!q&&!file)return alert("प्रश्न लिहा किंवा फोटो निवडा.");let chat=document.getElementById("chat");chat.innerHTML+=`<div class="ai-msg user">${esc(q||"पिकाचा फोटो पाठवला आहे.")}</div>`;if(file){let img=document.createElement("img");img.className="preview";img.src=URL.createObjectURL(file);chat.appendChild(img)}if(!AI_BACKEND_URL){chat.innerHTML+=`<div class="ai-msg bot">AI सेवा अजून जोडलेली नाही. Live उत्तरे आणि फोटो विश्लेषण सुरू करण्यासाठी सुरक्षित AI Backend URL जोडावा लागेल. तातडीच्या पीक समस्येसाठी स्थानिक कृषी अधिकारी/कृषी तज्ज्ञांचा सल्ला घ्या.</div>`;document.getElementById("aiQuestion").value="";return}try{let fd=new FormData();fd.append("question",q);if(file)fd.append("photo",file);let r=await fetch(AI_BACKEND_URL,{method:"POST",body:fd});if(!r.ok)throw new Error("AI सेवा उपलब्ध नाही");let data=await r.json();chat.innerHTML+=`<div class="ai-msg bot">${esc(data.answer||"उत्तर मिळाले नाही.")}</div>`}catch(e){chat.innerHTML+=`<div class="ai-msg bot">सध्या AI शी संपर्क होत नाही. कृपया नंतर प्रयत्न करा.</div>`}}
+renderCats();renderProducts();
+</script>
+</body></html>
